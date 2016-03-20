@@ -1,16 +1,20 @@
 You can find below the cypher queries to create in Neo4j this hierarchy of groups:
 
- Company  <-Legal
-          <-HR     
-          <-Sales <-Sales North America
-                  <-Sales EMEA	
-          <-IT    <- Software developement  <- PHP
-           				    <- Java
+    Company  
+        <-Legal
+        <-HR     
+        <-Sales 
+            <-Sales North America
+            <-Sales EMEA	
+         <-IT    
+              <- Software developement  
+                  <- PHP
+                  <- Java
 
 To this groups will add users, which can have different roles: manager, employee, intern etc.
 
 -------------------------------------
-Create group node
+Create group nodes
 -------------------------------------
 
         CREATE  (:Group { name : 'PHP' }),
@@ -25,6 +29,7 @@ Create group node
 		(:Group { name : 'Company' });
 
 ------------------------------------------------
+Create user nodes
 ------------------------------------------------
 
        CREATE   (:User { name : 'Obama', job:'CEO' }),
@@ -50,10 +55,11 @@ Create group node
 -----------------------------------------------------------------
 Create Group Hierarchy. Default relation: PART_OF
 -----------------------------------------------------------------
-        match (a:Group {name: "Legal"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
-        match (a:Group {name: "HR"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
-        match (a:Group {name: "Sales"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
-        match (a:Group {name: "IT"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
+
+       match (a:Group {name: "Legal"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
+       match (a:Group {name: "HR"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
+       match (a:Group {name: "Sales"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
+       match (a:Group {name: "IT"}), (d:Group {name:"Company"}) create a-[:PART_OF]->d;
 
        match (a:Group {name: "Sales EMEA"}), (d:Group {name:"Sales"}) create a-[:PART_OF]->d;
        match (a:Group {name: "Sales North America"}), (d:Group {name:"Sales"}) create a-[:PART_OF]->d;
@@ -65,9 +71,9 @@ Create Group Hierarchy. Default relation: PART_OF
 
 
 --------------------------------------------------------------------------------------
-
-Create relation between Users and Groups. Default relation: MEMBER_OF, the property <role> will contain statuses like: manager, employee
+Create relation between Users and Groups.
 --------------------------------------------------------------------------------------
+Default relation: MEMBER_OF, the property <role> will contain statuses like: manager, employee
 
       match (a:User {name: "Obama"}), (d:Group {name:"Company"}) create a-[:MEMBER_OF { role: 'manager' }]->d;
       match (a:User {name: "Tiffanie"}), (d:Group {name:"Legal"}) create a-[:MEMBER_OF { role: 'manager' }]->d;

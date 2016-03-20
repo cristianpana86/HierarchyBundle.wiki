@@ -1,6 +1,6 @@
-Welcome to the HierarchyBundle wiki!
+Welcome to the CPANAHierarchyBundle wiki!
 
-Below are two screenshots from the application. You can modify the views according to your needs ot just use the service "group_hierarchy_manager_neo4j" and build your on app. Please have a look also at the sample data.
+Below are two screenshots from the application. You can modify the views according to your needs or just use the service "group_hierarchy_manager_neo4j" and build your on app. Please have a look also at the sample data.
 
 Front side of the application:
 
